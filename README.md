@@ -11,7 +11,7 @@
 [![Xposed Module](https://img.shields.io/badge/Xposed%20Module-io.github.sandip__mods.muvizedge-5B3DF5?style=for-the-badge)](https://modules.lsposed.org/module/io.github.sandip_mods.muvizedge)
 [![Android](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=fff&style=for-the-badge)](#requirements)
 [![Framework](https://img.shields.io/badge/Vector%20%7C%20LSPosed-required-5B3DF5?style=for-the-badge)](#install)
-[![Release](https://img.shields.io/badge/Release-1.4%20(build%205)-3DDC84?logo=github&logoColor=fff&style=for-the-badge)](https://github.com/Xposed-Modules-Repo/io.github.sandip_mods.muvizedge/releases)
+[![Release](https://img.shields.io/badge/Release-1.5%20(build%206)-3DDC84?logo=github&logoColor=fff&style=for-the-badge)](https://github.com/Xposed-Modules-Repo/io.github.sandip_mods.muvizedge/releases)
 [![Source](https://img.shields.io/badge/Source-sandip--mods%2FMuviz--Edge--VIP-181717?logo=github&logoColor=fff&style=for-the-badge)](https://github.com/sandip-mods/Muviz-Edge-VIP)
 
 <img src="https://raw.githubusercontent.com/sandip-mods/Muviz-Edge-VIP/main/docs/images/welcome-toast.png" width="200" alt="Welcome toast at the bottom of the screen">
@@ -56,7 +56,7 @@ This repository is the **LSPosed module distribution** of the project. Developme
 ## Install
 
 1. Install the Vector or LSPosed module zip, and reboot.
-2. Download `MuvizEdgeVIP_v1.4.apk` from [Releases](https://github.com/Xposed-Modules-Repo/io.github.sandip_mods.muvizedge/releases) and install it like a normal app.
+2. Download `MuvizEdgeVIP_v1.5.apk` from [Releases](https://github.com/Xposed-Modules-Repo/io.github.sandip_mods.muvizedge/releases) and install it like a normal app.
    - Coming from the old package `com.sandipmods.muvizedge` (v1.3 or earlier)? Uninstall it first — the package name changed.
 3. Open the Vector/LSPosed **Manager → Modules → Muviz Edge VIP**:
    - Toggle the module **on**;
@@ -67,7 +67,7 @@ This repository is the **LSPosed module distribution** of the project. Developme
 
 | Muviz Edge | Module | Status |
 |---|---|---|
-| 2.1.6.0 (145) | **1.4 (build 5)** | ✅ Working — update checker, instant launch dialog, animated buttons |
+| 2.1.6.0 (145) | **1.5 (build 6)** | ✅ Working — libxposed API 102, hot reload |
 | 2.1.6.0 (145) | 1.3 (build 4) | ✅ Working — AOD footer removal |
 | 2.1.6.0 (145) | 1.2 (build 3) | ✅ Working — branding polish |
 | 2.1.6.0 (145) | 1.1 (build 2) | ✅ Working |
@@ -79,24 +79,24 @@ Verified on Android 13 (x86_64 emulator) with Vector 2.2 (3120) and the Play-Sto
 
 | Item | Value |
 |---|---|
-| Version name | `1.4` |
-| Android version code | `5` |
+| Version name | `1.5` |
+| Android version code | `6` |
 | Package | `io.github.sandip_mods.muvizedge` |
-| APK | `MuvizEdgeVIP_v1.4.apk` |
-| APK SHA-256 | `913cfb24cf5f052209092c3fcbc6e93ecc1999c151b97ccaf31ff1d3a0b55580` |
+| APK | `MuvizEdgeVIP_v1.5.apk` |
+| APK SHA-256 | `1F4612935B330529B07C7009259910835F6407A86785E4E5EC1F228EE9A1240F` |
 | Signing certificate SHA-256 | `6bae3e36c7ca435c9220c32129ffa22162c5803fdeecd54e4282f63c011baf6b` |
 
 To verify a download:
 
 ```bash
-sha256sum MuvizEdgeVIP_v1.4.apk
+sha256sum MuvizEdgeVIP_v1.5.apk
 ```
 
 ## How it works
 
-The module is a plain `IXposedHookLoadPackage` implementation. In `handleLoadPackage` it filters for the main process of `com.sparkine.muvizedge`, then installs four constant-return replacements (premium, rewarded ads, interstitial ads, license), one remote-config flip, one adapter trim, three view/lifecycle after-hooks (Settings clean-up, Premium-tab credit, welcome toast) and one update-check hook.
+The module uses the modern **libxposed API 102** (`io.github.libxposed.api`, Vector 2.2+ / LSPosed API ≥ 102). It extends `XposedModule`; `onPackageReady` filters for the main process of `com.sparkine.muvizedge` and detaches everywhere else, then installs ten interceptors via reflection and `hook(member).intercept(...)`: four constant-return interceptors (premium, rewarded ads, interstitial ads, license), one remote-config flip, one adapter trim, three view interceptors (AOD banner sweep, Settings clean-up, Premium-tab credit) and one home-activity interceptor for the welcome toast + update check.
 
-The Xposed API is only **referenced** at compile time — the framework provides the real implementation at runtime. This is a hard requirement: a module that compiles the API classes into its dex is rejected by the framework.
+`module.prop` declares `minApiVersion=102`, `exceptionMode=protective` and `autoHotReload=true`; a manager-side module update replaces every old hook handle in place. The API classes are compile-only and never bundled into the dex.
 
 Full hook table, architecture notes, and the build pipeline: **[MODULE.md](https://github.com/sandip-mods/Muviz-Edge-VIP/blob/main/MODULE.md)**.
 
