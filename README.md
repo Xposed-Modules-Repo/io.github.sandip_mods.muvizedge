@@ -55,7 +55,7 @@ This repository is the **LSPosed module distribution** of the project. Developme
 
 ## Install
 
-1. Install **Magisk**, enable **Zygisk**, install the Vector or LSPosed module zip, and reboot.
+1. Install the Vector or LSPosed module zip, and reboot.
 2. Download `MuvizEdgeVIP_v1.4.apk` from [Releases](https://github.com/Xposed-Modules-Repo/io.github.sandip_mods.muvizedge/releases) and install it like a normal app.
    - Coming from the old package `com.sandipmods.muvizedge` (v1.3 or earlier)? Uninstall it first — the package name changed.
 3. Open the Vector/LSPosed **Manager → Modules → Muviz Edge VIP**:
